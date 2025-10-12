@@ -3,7 +3,7 @@ import ReactQueryProvider from "@/providers/reactQueryProvider";
 import localFont from "next/font/local";
 import "./globals.css";
 
-export const sfPro = localFont({
+const sfPro = localFont({
   src: [
     {
       path: "./fonts/SF_Pro_Text_Regular.ttf",
@@ -16,6 +16,10 @@ export const sfPro = localFont({
   ],
   variable: "--font-sf-pro",
 });
+
+export const metadata = {
+  title: "2Fa auth",
+};
 
 export default function RootLayout({
   children,

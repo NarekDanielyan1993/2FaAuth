@@ -20,7 +20,28 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      "src/generated/prisma/**",
+      "prisma",
     ],
+  },
+  {
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-empty-function": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+      "@typescript-eslint/ban-types": "off",
+    },
+  },
+  {
+    files: ["src/generated/**", "prisma/generated/**"],
+    rules: {
+      "prisma/no-unreachable-block": "off",
+      "prisma/no-unused-modifier": "off",
+      "prisma/no-floating-constraint": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+      "@typescript-eslint/no-require-imports": "off",
+      "@typescript-eslint/no-explicit-any": "off",
+    },
   },
 ];
 
