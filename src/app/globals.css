@@ -1,26 +1,73 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html,
+body {
+  height: 100%;
+  font-family: var(--font-sf-pro), sans-serif;
+  scroll-behavior: smooth;
 }
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-textPrimary: var(--text-primary);
+  --color-textSecondary: var(--text-secondary);
+  --color-textTertiary: var(--text-tertiary);
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-button: var(--color-button);
+  --color-background-disabled: var(--background-disabled);
+  --color-foreground: var(--text-foreground);
+  --color-background-secondary: var(--background-secondary);
+  --font-sf: var(--font-sf-pro);
+  --color-border: var(--border);
+  --text-sm: var(--text-sm);
+  --text-md: var(--text-md);
+  --radius-md: calc(var(--radius));
+  --radius-sm: calc(var(--radius) - 2px);
+  --leading-sm: var(--leading-sm);
+  --leading-md: var(--leading-md);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --text-primary: rgba(0, 0, 0, 0.88);
+  --text-secondary: rgba(217, 217, 217, 1);
+  --text-tertiary: rgba(0, 0, 0, 0.25);
+  --background: rgba(255, 255, 255, 1);
+  --border-color: rgba(0, 0, 0, 0.15);
+  --background-disabled: rgba(0, 0, 0, 0.04);
+  --color-button: rgba(22, 119, 255, 1);
+  --radius: 8px;
+  --text-sm: 1rem;
+  --text-md: 1.5rem;
+  --leading-md: 2rem;
+  --leading-sm: 1.5rem;
+  --text-foreground: rgba(245, 245, 245, 1);
+  --background-secondary: rgba(245, 245, 245, 1);
+  --tw-ring-shadow: none;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 0px transparent inset !important;
+  -webkit-text-fill-color: inherit !important;
+  transition: background-color 9999s ease-in-out 0s;
+  caret-color: inherit !important;
+  outline: none;
 }
