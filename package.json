@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "Vercel-build": "npx prisma generate && next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
