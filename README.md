@@ -26,7 +26,7 @@ DATABASE_URL="postgresql://postgres:123456@localhost:5432/db-dev?schema=public"
 
 Run following command
 
-npx prisma generate && npx prisma db push
+npm install
 
 Then run this command
 npm run dev
